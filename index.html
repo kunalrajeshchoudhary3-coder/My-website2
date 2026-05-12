@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Brand Full App</title>
+
+<style>
+body{
+ margin:0;
+ font-family:Arial;
+ background:#0f172a;
+ color:white;
+}
+
+#app{
+ padding:15px;
+}
+
+.card{
+ background:#111827;
+ padding:15px;
+ border-radius:10px;
+ margin-top:10px;
+}
+
+button{
+ width:100%;
+ margin-top:10px;
+ padding:10px;
+ border:none;
+ border-radius:8px;
+ background:#38bdf8;
+ font-weight:bold;
+}
+
+input{
+ width:100%;
+ margin-top:10px;
+ padding:8px;
+}
+
+img{
+ width:100%;
+ margin-top:10px;
+ border-radius:10px;
+}
+
+#qr{
+ background:white;
+ padding:10px;
+ margin-top:10px;
+ display:none;
+}
+
+#status{
+ margin-top:10px;
+ font-weight:bold;
+ color:#22c55e;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<h2>👕 Brand Full Shop App</h2>
+
+<!-- CUSTOMIZE -->
+<div class="card">
+<h3>1. Customize T-Shirt</h3>
+
+<input type="file" id="file">
+
+<img id="preview">
+
+<button onclick="ready()">➡ Ready</button>
+</div>
+
+<!-- READY -->
+<div class="card" id="readyBox" style="display:none">
+<h3>2. Order Ready</h3>
+
+<button onclick="confirmOrder()">✅ Confirm Order</button>
+</div>
+
+<!-- PAYMENT -->
+<div class="card" id="payBox" style="display:none">
+<h3>3. Payment QR</h3>
+
+<div id="qr"></div>
+</div>
+
+<div id="status"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<script>
+
+// ===== IMAGE UPLOAD =====
+let imgData="";
+
+document.getElementById("file").addEventListener("change",function(e){
+ let reader=new FileReader();
+ reader.onload=function(){
+  imgData=reader.result;
+  document.getElementById("preview").src=imgData;
+ }
+ reader.readAsDataURL(e.target.files[0]);
+});
+
+// ===== READY =====
+function ready(){
+ if(!imgData){
+  alert("Please select image!");
+  return;
+ }
+ document.getElementById("readyBox").style.display="block";
+}
+
+// ===== CONFIRM ORDER =====
+function confirmOrder(){
+
+ document.getElementById("payBox").style.display="block";
+
+ // 🔥 UPI QR (REAL FORMAT)
+ let upi = "upi://pay?pa=8748834165@fam&pn=BrandShop&am=499&cu=INR";
+
+ let qr=document.getElementById("qr");
+ qr.innerHTML="";
+ qr.style.display="block";
+
+ QRCode.toCanvas(document.createElement("canvas"),upi,(err,canvas)=>{
+  qr.appendChild(canvas);
+ });
+
+ document.getElementById("status").innerText="✅ Order Created Successfully!";
+}
+
+</script>
+
+</body>
+</html>
